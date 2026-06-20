@@ -1,0 +1,16 @@
+{
+  "name": "cr-deste-kocu",
+  "version": "1.0.0",
+  "description": "Clash Royale hesap analizi ve AI destekli deste önerisi",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5",
+    "node-fetch": "^3.3.2"
+  }
+}
