@@ -29,7 +29,15 @@ function checkKeys(res) {
   }
   return true;
 }
-
+app.get("/api/myip", async (req, res) => {
+  try {
+    const r = await fetch("https://api.ipify.org?format=json");
+    const data = await r.json();
+    res.json({ serverIp: data.ip, note: "Bu IP'yi developer.clashroyale.com'daki key ayarına ekle." });
+  } catch (err) {
+    res.status(500).json({ error: "Sunucu IP'si öğrenilemedi." });
+  }
+});
 // Hesap tag'i URL-encode + # düzeltmesi
 function normalizeTag(tag) {
   let t = tag.trim();
